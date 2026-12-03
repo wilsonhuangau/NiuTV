@@ -578,6 +578,7 @@ bool applyUpdate() {
 }  // namespace
 
 std::string repoUrl() { return std::string("https://github.com/") + githubOwner() + "/" + g_app.id; }
+std::string repoLabel() { return std::string("github.com/") + githubOwner() + "/" + g_app.id; }
 
 void init(const AppInfo& info) {
     g_app = info;
@@ -662,10 +663,6 @@ std::vector<brls::View*> settingsCells() {
     crash->init("崩溃后询问是否上传报告", cfg("crashPrompt", true), [](bool on) { setCfg("crashPrompt", on); });
     out.push_back(crash);
 
-    auto* home = new brls::DetailCell();
-    home->setText("项目主页");
-    home->setDetailText(std::string("github.com/") + githubOwner() + "/" + g_app.id);
-    out.push_back(home);
     return out;
 }
 

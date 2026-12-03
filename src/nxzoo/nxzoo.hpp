@@ -68,10 +68,11 @@ void screenshotScriptFromEnv();
 
 // ---- settings ----
 
-// Cells for a settings page: 检查更新 / 自动检查更新 / 崩溃后询问上传报告 / 项目主页.
-// The caller adds a header above them.
+// Cells for a settings page: 检查更新 / 自动检查更新 / 崩溃后询问上传报告.
+// The caller adds a header above them; the GitHub link belongs in the app's 关于 section (repoLabel()).
 std::vector<brls::View*> settingsCells();
-std::string repoUrl();  // https://github.com/<owner>/<id>
+std::string repoUrl();    // https://github.com/<owner>/<id>
+std::string repoLabel();  // github.com/<owner>/<id> (for display)
 
 // ---- endpoints (set at build time; see CMake NXZOO_* definitions) ----
 const char* githubOwner();

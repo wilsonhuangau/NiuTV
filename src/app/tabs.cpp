@@ -579,6 +579,7 @@ public:
 
         col->addView(headerCell("关于"));
         col->addView(info("版本", fn::versionLabel()));
+        col->addView(info("GitHub", nxzoo::repoLabel()));
         col->addView(info("开源协议", "GPL-3.0"));
         col->addView(info("界面参考", "wiliwili · borealis · mpv"));
         col->addView(headerCell("更新与反馈"));
