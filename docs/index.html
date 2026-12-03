@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>牛影 NiuTV · 在 Switch 上看飞牛 NAS 里的电影和剧集</title>
+<meta name="description" content="牛影是飞牛私有云 fnOS「飞牛影视」的 Switch 客户端。登录自己 NAS 上的飞牛影视，就能浏览媒体库、接着上次的进度播放，观看记录会同步回 NAS。牛影是第三方开源客户端，与飞牛官方无关。">
+<meta property="og:title" content="牛影 NiuTV · 在 Switch 上看飞牛 NAS 里的电影和剧集">
+<meta property="og:description" content="牛影是飞牛私有云 fnOS「飞牛影视」的 Switch 客户端。登录自己 NAS 上的飞牛影视，就能浏览媒体库、接着上次的进度播放，观看记录会同步回 NAS。牛影是第三方开源客户端，与飞牛官方无关。">
+<meta name="theme-color" content="#141418">
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="assets/site.css">
+<style>:root{--accent:#8EAEDC}</style>
+</head>
+<body id="top" data-repo="wilsonhuangau/NiuTV">
+<nav class="bar"><div class="wrap">
+  <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="28" height="28">牛影<span>NiuTV</span></a>
+  <div class="links"><a href="#features">功能</a><a href="#shots">截图</a><a href="#install">安装</a><a href="#help">帮助</a><a href="#changelog">更新日志</a><a href="https://github.com/wilsonhuangau/NiuTV">GitHub</a></div>
+</div></nav>
+
+<header class="hero wrap">
+  <img class="icon" src="assets/logo.svg" alt="牛影" width="128" height="128">
+  <h1>牛影<span>NiuTV</span></h1>
+  <p class="tagline">在 Switch 上看飞牛 NAS 里的电影和剧集</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/wilsonhuangau/NiuTV/releases/latest">下载最新版 <span data-latest></span></a>
+    <a class="btn" href="https://github.com/wilsonhuangau/NiuTV">在 GitHub 上查看</a>
+  </div>
+  <p class="intro">牛影是飞牛私有云 fnOS「飞牛影视」的 Switch 客户端。登录自己 NAS 上的飞牛影视，就能浏览媒体库、接着上次的进度播放，观看记录会同步回 NAS。牛影是第三方开源客户端，与飞牛官方无关。</p>
+  <div class="device"><img src="screenshots/home.jpg" alt="牛影 截图"></div>
+</header>
+
+<section id="features" class="wrap">
+  <h2>功能</h2>
+  <div class="grid">
+    <div class="card"><h3>继续观看</h3><p>首页显示带进度条的继续观看和每个媒体库的最近添加。</p></div>
+    <div class="card"><h3>媒体库</h3><p>海报墙分页浏览，按类型筛选、多种排序；搜索与观看历史。</p></div>
+    <div class="card"><h3>电影与剧集</h3><p>演职员、分季、剧集进度和已看标记，播放 / 继续播放 / 标记已看。</p></div>
+    <div class="card"><h3>进度同步</h3><p>从 NAS 上的进度继续播放，每 15 秒回传，自动下一集。</p></div>
+    <div class="card"><h3>原画与转码</h3><p>网络好用原画，网络差选转码画质（与网页版相同的 HLS）。</p></div>
+    <div class="card"><h3>音轨与字幕</h3><p>切换音轨、内嵌和外挂字幕，倍速、画面比例、选集面板。</p></div>
+    <div class="card"><h3>连接诊断</h3><p>一步步检测服务器、媒体库、播放和转码，显示耗时，方便排查。</p></div>
+    <div class="card"><h3>在线更新与崩溃报告</h3><p>自动检查新版本并校验安装；意外退出后可上传去隐私的报告。</p></div>
+  </div>
+</section>
+
+<section id="shots" class="wrap">
+  <h2>截图</h2>
+  <div class="shots">
+      <figure><img src="screenshots/home.jpg" alt="首页" loading="lazy" data-zoom><figcaption>首页</figcaption></figure>
+      <figure><img src="screenshots/player.jpg" alt="播放器" loading="lazy" data-zoom><figcaption>播放器</figcaption></figure>
+      <figure><img src="screenshots/library.jpg" alt="媒体库" loading="lazy" data-zoom><figcaption>媒体库</figcaption></figure>
+      <figure><img src="screenshots/detail.jpg" alt="详情" loading="lazy" data-zoom><figcaption>详情</figcaption></figure>
+      <figure><img src="screenshots/settings.jpg" alt="设置" loading="lazy" data-zoom><figcaption>设置</figcaption></figure>
+  </div>
+  <p class="dim center">截图使用仓库自带的模拟服务器和生成的示意海报。</p>
+</section>
+
+<section id="install" class="wrap">
+  <h2>安装</h2>
+  <ol class="steps"><li>在 <a href="https://github.com/wilsonhuangau/NiuTV/releases/latest">Releases</a> 下载 <code>NiuTV.nro</code>。</li><li>复制到 SD 卡的 <code>/switch/NiuTV/NiuTV.nro</code>。</li><li><b>按住 R 键启动任意游戏</b>进入 hbmenu（完整模式），再打开牛影。</li><li>输入 NAS 地址（例如 <code>192.168.1.100:5666</code>）、用户名和密码登录。</li></ol>
+  <p class="dim">完整说明见 <a href="https://github.com/wilsonhuangau/NiuTV#readme">README</a>；从源码构建见 <a href="https://github.com/wilsonhuangau/NiuTV/blob/main/docs/DEVELOPMENT.md">开发文档</a>。</p>
+</section>
+
+<section id="help" class="wrap">
+  <h2>使用帮助</h2>
+  <h3>按键</h3>
+  <div class="table"><table><thead><tr><th>位置</th><th>按键</th><th>作用</th></tr></thead><tbody>
+    <tr><td>列表</td><td><kbd>A / B</kbd></td><td>打开 / 返回</td></tr>
+    <tr><td>媒体库</td><td><kbd>Y / X</kbd></td><td>排序 / 类型筛选</td></tr>
+    <tr><td>播放器</td><td><kbd>A</kbd></td><td>暂停 / 继续</td></tr>
+    <tr><td>播放器</td><td><kbd>← / →</kbd></td><td>后退 / 前进 10 秒</td></tr>
+    <tr><td>播放器</td><td><kbd>L / R</kbd></td><td>后退 / 前进 60 秒</td></tr>
+    <tr><td>播放器</td><td><kbd>ZL / ZR</kbd></td><td>减速 / 加速</td></tr>
+    <tr><td>播放器</td><td><kbd>↑ / ↓</kbd></td><td>音量 / 进入底部按钮</td></tr>
+    <tr><td>播放器</td><td><kbd>X</kbd></td><td>画质、音轨、字幕、倍速</td></tr>
+    <tr><td>播放器</td><td><kbd>Y</kbd></td><td>选集</td></tr>
+    <tr><td>播放器</td><td><kbd>+ / −</kbd></td><td>下一集 / 上一集</td></tr>
+    <tr><td>播放器</td><td><kbd>B</kbd></td><td>退出（保存进度）</td></tr>
+  </tbody></table></div>
+  <h3>常见问题</h3>
+  <div class="faq">
+    <details><summary>登录失败？</summary><p>确认 Switch 和 NAS 在同一网络，地址带上端口（默认 5666）；HTTPS 请填完整地址。然后看 设置 → 连接诊断 哪一步失败。</p></details>
+    <details><summary>卡顿或画质不好？</summary><p>无线网络不够快时在播放器里按 X 选择较低的转码画质；网络好用原画。</p></details>
+    <details><summary>日志在哪里？</summary><p>sdmc:/switch/NiuTV/niutv.log，不会写入密码和令牌。</p></details>
+    <details><summary>崩溃报告会上传什么？</summary><p>只有点「上传」后才发送：版本号、系统版本、崩溃位置和最近日志（已去掉服务器地址、令牌等），公开在 GitHub Issues。</p></details>
+  </div>
+  <p class="dim">没有找到答案？<a href="https://github.com/wilsonhuangau/NiuTV/issues">在 GitHub 提交问题</a>。</p>
+</section>
+
+<section id="changelog" class="wrap">
+  <h2>更新日志</h2>
+  <div class="releases" data-releases><p class="dim">正在读取 GitHub Releases…</p></div>
+  <p class="dim"><a href="https://github.com/wilsonhuangau/NiuTV/blob/main/CHANGELOG.md">完整更新日志</a> · <a href="https://github.com/wilsonhuangau/NiuTV/blob/main/THIRD_PARTY.md">第三方组件与许可证</a></p>
+</section>
+
+<section id="series" class="wrap">
+  <h2>NX Zoo 系列</h2>
+  <p class="lead">同一套设计、同一种手感的 Switch 自制软件。</p>
+  <div class="series">
+    <a class="app" href="https://wilsonhuangau.github.io/VidFox/" style="--accent:#E07F52">
+      <img src="https://raw.githubusercontent.com/wilsonhuangau/VidFox/main/docs/assets/logo.svg" alt="" width="64" height="64" loading="lazy">
+      <div><b>影狐 <span>VidFox</span></b><small>在 Switch 上看动漫、电影和电视剧</small></div></a>
+    <a class="app" href="https://wilsonhuangau.github.io/Comicat/" style="--accent:#A99BE0">
+      <img src="https://raw.githubusercontent.com/wilsonhuangau/Comicat/main/docs/assets/logo.svg" alt="" width="64" height="64" loading="lazy">
+      <div><b>漫猫 <span>Comicat</span></b><small>在 Switch 上看漫画</small></div></a>
+    <a class="app current" href="#top" style="--accent:#8EAEDC">
+      <img src="https://raw.githubusercontent.com/wilsonhuangau/NiuTV/main/docs/assets/logo.svg" alt="" width="64" height="64" loading="lazy">
+      <div><b>牛影 <span>NiuTV</span></b><small>在 Switch 上看飞牛 NAS 里的电影和剧集</small></div></a>
+    <a class="app" href="https://wilsonhuangau.github.io/SaveSquirrel/" style="--accent:#93C2A0">
+      <img src="https://raw.githubusercontent.com/wilsonhuangau/SaveSquirrel/main/docs/assets/logo.svg" alt="" width="64" height="64" loading="lazy">
+      <div><b>囤囤鼠 <span>SaveSquirrel</span></b><small>自己的 Switch 云存档，再加一个像 Steam 一样的游戏库</small></div></a>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>牛影只连接你自己的飞牛 NAS，不提供任何影视内容。与飞牛（fnOS）和任天堂无关。<br>以 GPL-3.0 许可证开源。</p>
+  <p class="dim">NX Zoo · Nintendo Switch 自制软件系列 · <a href="https://wilsonhuangau.github.io/nx-zoo/">系列主页</a> · <a href="https://github.com/wilsonhuangau">GitHub</a></p>
+</footer>
+<script>// NX Zoo product pages: latest version on the download button, release notes from GitHub, lightbox.
+(function () {
+  const repo = document.body.dataset.repo;
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // Tiny Markdown subset for release notes: headings, bullet lists, bold, code, links.
+  function md(src) {
+    const out = [];
+    let list = false;
+    const inline = (t) => esc(t)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+      .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>');
+    for (const raw of String(src || '').split(/\r?\n/)) {
+      const line = raw.trimEnd();
+      const li = /^\s*[-*] (.*)/.exec(line);
+      if (li) { if (!list) { out.push('<ul>'); list = true; } out.push('<li>' + inline(li[1]) + '</li>'); continue; }
+      if (list) { out.push('</ul>'); list = false; }
+      const h = /^#{1,6} (.*)/.exec(line);
+      if (h) out.push('<h4>' + inline(h[1]) + '</h4>');
+      else if (line) out.push('<p>' + inline(line) + '</p>');
+    }
+    if (list) out.push('</ul>');
+    return out.join('');
+  }
+  if (repo) {
+    fetch('https://api.github.com/repos/' + repo + '/releases?per_page=5', { headers: { Accept: 'application/vnd.github+json' } })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((list) => {
+        const box = document.querySelector('[data-releases]');
+        const latest = document.querySelector('[data-latest]');
+        const rel = list.filter((x) => !x.draft);
+        if (latest && rel[0]) latest.textContent = rel[0].tag_name;
+        if (!box) return;
+        if (!rel.length) { box.innerHTML = '<p class="dim center">还没有发布版本。</p>'; return; }
+        box.innerHTML = rel.map((x) => '<div class="release"><h3><a href="' + x.html_url + '">' + esc(x.name || x.tag_name) + '</a><small>' +
+          esc((x.published_at || '').slice(0, 10)) + (x.prerelease ? ' · 预览版' : '') + '</small></h3><div class="body">' + md(x.body) + '</div></div>').join('');
+      })
+      .catch(() => {
+        const box = document.querySelector('[data-releases]');
+        if (box) box.innerHTML = '<p class="dim center">暂时无法读取 GitHub Releases，请查看完整更新日志。</p>';
+      });
+  }
+  document.addEventListener('click', (e) => {
+    const img = e.target.closest('[data-zoom]');
+    if (img) {
+      const z = document.createElement('div');
+      z.className = 'zoom';
+      z.innerHTML = '<img src="' + img.src + '" alt="">';
+      z.addEventListener('click', () => z.remove());
+      document.body.appendChild(z);
+    }
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.zoom').forEach((z) => z.remove()); });
+})();
+</script>
+</body>
+</html>

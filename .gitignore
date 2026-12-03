@@ -1,0 +1,10 @@
+build-*/
+tools/cli/build/
+.DS_Store
+library/ffmpeg-switch/
+tools/mock_server/assets/
+tools/mock_server/__pycache__/
+build-switch*.log
+*.log
+build-asan/
+release/
