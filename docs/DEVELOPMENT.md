@@ -115,6 +115,23 @@ docker run --rm -v "$PWD":/src -w /src nxzoo-build bash -c \
 
 Output `build-switch/NiuTV.nro` -> `sdmc:/switch/NiuTV/`. Run in title (application) mode, not the album applet.
 
+## PS Vita build (experimental)
+
+After wiliwili's PSV port: same code, `PLATFORM_PSV`, borealis' SDL2 + OpenGL ES 2 (PVR_PSP2) driver.
+
+```sh
+tools/build_psv.sh        # -> build-psv/NiuTV.vpk (title id NXZO00003)
+```
+
+- Toolchain: wiliwili's prebuilt image `xfangfang/wiliwili_psv_builder:latest` (vitasdk, SDL2, PVR_PSP2, libmpv 0.36, FFmpeg, curl on mbedTLS, libwebp, libxml2). It is amd64 only; on Apple Silicon it runs under Rosetta (an occasional `internal compiler error: Segmentation fault` is Rosetta: just run it again).
+- Packaging is shared: `psv/nxzoo_psv.cmake` and `psv/template.xml.in` come from `nx-zoo/shared` (`tools/sync-shared.sh`); the LiveArea images in `psv/sce_sys` from `nx-zoo/tools/psv_livearea.py`. The VPK carries `app0:resources` (app resources + borealis fonts) and `app0:module` (the PVR_PSP2 GLES driver borealis loads at start).
+- Data: `ux0:data/NiuTV` (log.txt, log_prev.txt as on the Switch).
+- Memory: extended mode (`ATTRIBUTE2=12`), `_newlib_heap_size_user` 220 MiB and `sceLibcHeapSize` 24 MiB (the GLES driver allocates from the libc heap), set in `src/app/main.cpp`.
+- Platform code is `#ifdef __PSV__`; desktop-only code is `#if !defined(__SWITCH__) && !defined(__PSV__)`. vitasdk's `dirent` has no `d_type` (use `SCE_S_ISDIR(e->d_stat.st_mode)`).
+- Video: libmpv's OpenGL render API on GLES 2 (no VAOs / PBOs / `GL_RGBA8`; `nvglCreateImageFromHandleGLES2`), into the same FBO as on the Switch. `hwdec=vita-copy` (the Vita's H.264 decoder), wiliwili's `fbo-format=rgba8` and `video-latency-hacks=yes`. libmpv is 0.36 there: `loadfile <url> <flags> <options>` (no index argument). Expect 480p–720p H.264 to be the practical limit.
+- Power: while a video plays, a timer calls `sceKernelPowerTick(SCE_KERNEL_POWER_TICK_DEFAULT)` every 3 s.
+- Online update: the PSV build looks for a `NiuTV.vpk` release asset, downloads it to `ux0:data/NiuTV/` and asks the user to install it with VitaShell (a VPK cannot replace itself).
+
 ## Power (Switch)
 
 - `patches/borealis-idle-render.patch` (applied in the tree; re-apply after updating borealis):

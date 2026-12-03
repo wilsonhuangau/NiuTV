@@ -20,6 +20,15 @@
 
 #ifdef __SWITCH__
 #include <switch.h>
+#elif defined(__PSV__)
+#include <psp2/kernel/processmgr.h>
+extern "C" {
+// Extended memory mode (ATTRIBUTE2=12 in CMakeLists): newlib's heap, the default pthread stack and
+// the libc heap that the GLES driver allocates from. After wiliwili's PSV build.
+unsigned int _newlib_heap_size_user = 220 * 1024 * 1024;
+unsigned int _pthread_stack_default_user = 2 * 1024 * 1024;
+unsigned int sceLibcHeapSize = 24 * 1024 * 1024;
+}
 #else
 #include <GLFW/glfw3.h>
 #endif
@@ -111,7 +120,7 @@ int main(int argc, char* argv[]) {
     }
     if (debug) brls::Logger::setLogLevel(brls::LogLevel::LOG_DEBUG);
 
-#ifdef __SWITCH__
+#if defined(__SWITCH__) || defined(__PSV__)
     // No console on the Switch: keep a log on the SD card so a crash can be matched to its last step.
     fn::makeDirs(fn::dataDir());
     // Keep the previous run's log for crash reports (the user usually relaunches right away).
@@ -124,7 +133,11 @@ int main(int argc, char* argv[]) {
         brls::Logger::setLogOutput(lf);
         brls::Logger::setLogLevel(brls::LogLevel::LOG_DEBUG);
     }
+#ifdef __SWITCH__
     brls::Logger::info("NiuTV {} start, applet type {}", fn::versionLabel(), (int)appletGetAppletType());
+#else
+    brls::Logger::info("NiuTV {} start (PS Vita)", fn::versionLabel());
+#endif
 #endif
     fn::makeDirs(fn::dataDir());
     nxzoo::init({"NiuTV", "牛影", FN_VERSION, fn::versionLabel(), fn::dataDir(), nxzoo::nroPathFromArgs(argc, argv),
@@ -146,7 +159,7 @@ int main(int argc, char* argv[]) {
     }
     brls::Application::createWindow("牛影");
     exitguard::install(fn::dataPath("exit_hang.txt"));
-#ifndef __SWITCH__
+#if !defined(__SWITCH__) && !defined(__PSV__)
     // OS input method off, otherwise a CJK IME swallows the letter keys that stand in for gamepad buttons.
     if (GLFWwindow* w = glfwGetCurrentContext()) glfwSetInputMode(w, GLFW_IME, GLFW_FALSE);
 #endif
@@ -185,6 +198,15 @@ int main(int argc, char* argv[]) {
         held = want;
         appletSetMediaPlaybackState(want);
         brls::Logger::info("power: wake state {}", want ? "no dimming/sleep (playing)" : "off");
+    });
+    wakeTimer.start();
+#elif defined(__PSV__)
+    brls::Application::setIdleRendering(true);
+    // While a video plays, keep resetting the Vita's dim / suspend timers.
+    static brls::RepeatingTimer wakeTimer;
+    wakeTimer.setPeriod(3000);
+    wakeTimer.setCallback([] {
+        if (VideoView::anyPlaying()) sceKernelPowerTick(SCE_KERNEL_POWER_TICK_DEFAULT);
     });
     wakeTimer.start();
 #endif

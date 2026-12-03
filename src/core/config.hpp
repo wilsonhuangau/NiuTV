@@ -8,7 +8,7 @@
 
 namespace fn {
 
-// $NIUTV_HOME, else sdmc:/switch/NiuTV on Switch, else ~/.niutv.
+// $NIUTV_HOME, else sdmc:/switch/NiuTV on Switch, ux0:data/NiuTV on PS Vita, else ~/.niutv.
 std::string dataDir();
 std::string dataPath(const std::string& rel);
 bool makeDirs(const std::string& path);

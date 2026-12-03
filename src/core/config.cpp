@@ -19,6 +19,8 @@ std::string dataDir() {
     }
 #ifdef __SWITCH__
     return "sdmc:/switch/NiuTV";
+#elif defined(__PSV__)
+    return "ux0:data/NiuTV";
 #else
     const char* h = getenv("HOME");
     return std::string(h ? h : ".") + "/.niutv";

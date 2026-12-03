@@ -4,6 +4,12 @@
 
 ## [未发布]
 
+### 变更
+- Switch 版的 title id 改为 `0x05a7d10000000001`（原来和漫猫相同）。
+
+### 新增
+- **PS Vita 版（实验性）**：参照 wiliwili 的 PSV 移植，同一套代码编译出 `NiuTV.vpk`，用 VitaShell 安装；数据放在 `ux0:data/NiuTV`。在线更新会下载新的 VPK，再用 VitaShell 安装。
+
 ### 修复
 - 界面卡顿：borealis 的指针安全检查原先每一帧都遍历全部界面元素，现在每秒两次。
 - 崩溃报告更完整：日志改为逐行写入（原先崩溃时最后几 KB 会丢失），`crash_last.txt` 记录崩溃的版本和编译时间。

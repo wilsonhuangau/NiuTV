@@ -252,7 +252,7 @@ public:
         v->registerAction("选集", BUTTON_Y, [this](View*) { fromVideo(); openEpisodes(); return true; }, true);
         v->registerAction("下一集", BUTTON_START, [this](View*) { step(1); return true; }, true);
         v->registerAction("上一集", BUTTON_BACK, [this](View*) { step(-1); return true; }, true);
-#ifndef __SWITCH__
+#if !defined(__SWITCH__) && !defined(__PSV__)
         v->registerAction(BrlsKeyCombination(BRLS_KBD_KEY_SPACE), [v](View*) { v->togglePause(); return true; });
 #endif
         v->onEnded = [this] { onEnded(); };

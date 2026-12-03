@@ -8,3 +8,5 @@ build-switch*.log
 *.log
 build-asan/
 release/
+# wiliwili PSV builder image copies its GLES modules here on every run
+scripts/psv/module/

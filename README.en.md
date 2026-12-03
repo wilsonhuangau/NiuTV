@@ -75,6 +75,14 @@ NiuTV is part of the [NX Zoo](https://wilsonhuangau.github.io/nx-zoo/en/) series
 
 If you used FnTVNX before, NiuTV moves its login and cache from `/switch/FnTVNX/` to `/switch/NiuTV/` on first launch and deletes the old `FnTVNX.nro`.
 
+### PS Vita (experimental)
+
+NiuTV also builds for the PS Vita (after wiliwili's PSV port). It has **not been tested on real hardware yet**. You need a hacked Vita (HENkaku / Ensō) with VitaShell.
+
+1. Build `build-psv/NiuTV.vpk` with `tools/build_psv.sh` (not in Releases yet).
+2. Copy the VPK to the Vita and install it from VitaShell.
+3. Data is kept in `ux0:data/NiuTV`.
+
 <a id="help"></a>
 ## Help
 

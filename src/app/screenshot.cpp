@@ -5,7 +5,7 @@
 #include <cstdlib>
 #include <vector>
 
-#ifndef __SWITCH__
+#if !defined(__SWITCH__) && !defined(__PSV__)
 #include <borealis.hpp>
 #include <glad/glad.h>
 #endif
@@ -77,7 +77,7 @@ bool writePng(const std::string& path, const unsigned char* rgba, int w, int h) 
     return fclose(f) == 0 && ok;
 }
 
-#ifdef __SWITCH__
+#if defined(__SWITCH__) || defined(__PSV__)
 void screenshotInstallFromEnv() {}
 void scriptInstallFromEnv() {}
 void screenshotRequest(const std::string&, std::function<void(bool)> done) { if (done) done(false); }
