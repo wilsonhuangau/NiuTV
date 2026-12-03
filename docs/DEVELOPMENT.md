@@ -75,7 +75,7 @@ git submodule update --init --recursive
 git -C library/borealis apply ../../patches/borealis-switch-sockets.patch   # Switch BSD sockets (once)
 git -C library/borealis apply ../../patches/borealis-focus-safety.patch    # removeView forgets lastFocusedView (once; already applied)
 git -C library/borealis apply ../../patches/borealis-pop-focus.patch       # popActivity moves focus out of the closed page (once; already applied)
-git -C library/borealis apply ../../patches/borealis-integrity.patch       # hidden-pointer safety + per-frame integrity check (once; already applied, after the others)
+git -C library/borealis apply ../../patches/borealis-integrity.patch       # hidden-pointer safety + integrity check twice a second (once; already applied, after the others)
 # desktop-keys patch is applied by tools/run_mac.sh
 ```
 
